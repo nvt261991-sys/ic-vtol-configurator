@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>IC VTOL Configurator</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">USB OTG / Web Serial</p>
+          <h1>IC VTOL Configurator</h1>
+        </div>
+        <span id="status" class="status disconnected">Chưa kết nối</span>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Kết nối</h2>
+          <div class="row">
+            <button id="connect" class="primary">Chọn thiết bị USB</button>
+            <button id="disconnect" disabled>Ngắt kết nối</button>
+          </div>
+          <label>Tốc độ baud
+            <select id="baud">
+              <option>115200</option>
+              <option>57600</option>
+              <option>38400</option>
+              <option>9600</option>
+            </select>
+          </label>
+          <label>Dòng kết thúc
+            <select id="lineEnding">
+              <option value="\n">LF (\n)</option>
+              <option value="\r\n">CRLF (\r\n)</option>
+              <option value="">Không thêm</option>
+            </select>
+          </label>
+        </article>
+
+        <article class="card">
+          <h2>Cấu hình mẫu</h2>
+          <label>Thông số IC
+            <select id="profile">
+              <option value="30S">30S</option>
+              <option value="50S">50S</option>
+              <option value="50-4">50-4</option>
+              <option value="80S">80S</option>
+              <option value="100S">100S</option>
+            </select>
+          </label>
+          <button id="loadProfile">Tải mẫu</button>
+        </article>
+
+        <article class="card">
+          <h2>Mở tua</h2>
+          <label>Servo / ESC
+            <select id="channel">
+              <option value="1">Kênh 1</option>
+              <option value="2">Kênh 2</option>
+              <option value="3">Kênh 3</option>
+              <option value="4">Kênh 4</option>
+            </select>
+          </label>
+          <label>Giá trị PWM
+            <input id="pwm" type="number" min="1000" max="2000" value="1500" />
+          </label>
+          <button id="setPwm">Gửi PWM</button>
+        </article>
+
+        <article class="card">
+          <h2>Đảo cực</h2>
+          <label>Hướng
+            <select id="direction">
+              <option value="normal">Thường</option>
+              <option value="reversed">Đảo ngược</option>
+            </select>
+          </label>
+          <button id="setDirection" class="warning">Áp dụng hướng</button>
+        </article>
+
+        <article class="card span-2">
+          <h2>Chẩn đoán & sửa lỗi</h2>
+          <div class="row">
+            <button id="readStatus">Đọc trạng thái</button>
+            <button id="selfTest">Chạy tự kiểm tra</button>
+            <button id="resetErrors" class="danger">Xóa lỗi</button>
+          </div>
+        </article>
+
+        <article class="card span-2">
+          <h2>Lệnh tùy chỉnh</h2>
+          <div class="row command-row">
+            <input id="command" type="text" placeholder="Gõ lệnh giao thức của thiết bị" />
+            <button id="send">Gửi</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="card log-card">
+        <div class="log-header">
+          <h2>Nhật ký serial</h2>
+          <button id="clearLog">Xóa nhật ký</button>
+        </div>
+        <pre id="log" aria-live="polite"></pre>
+      </section>
+    </main>
+
+    <dialog id="safetyDialog">
+      <form method="dialog">
+        <h2>Xác nhận an toàn</h2>
+        <p>Ngắt nguồn động cơ, giữ thiết bị trên giá đỡ và xác nhận trước khi gửi lệnh điều khiển.</p>
+        <div class="row">
+          <button value="cancel">Hủy</button>
+          <button id="confirmSafety" value="confirm" class="danger">Đã an toàn</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
